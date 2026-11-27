@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+@theme {
+  --animate-fade-in: fadeIn 0.25s ease-out forwards;
+  --animate-scale-up: scaleUp 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-shake: shake 0.4s ease-in-out;
+  --animate-clinic-user-ping: clinicUserPing 1.6s cubic-bezier(0, 0, 0.2, 1) infinite;
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes scaleUp {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes shake {
+    0%, 100% {
+      transform: translateX(0);
+    }
+    20%, 60% {
+      transform: translateX(-4px);
+    }
+    40%, 80% {
+      transform: translateX(4px);
+    }
+  }
+
+  @keyframes clinicUserPing {
+    0% {
+      transform: scale(0.85);
+      opacity: 0.75;
+    }
+    75%, 100% {
+      transform: scale(2.2);
+      opacity: 0;
+    }
+  }
+}
+
+@layer base {
+  html {
+    font-size: 15px;
+  }
+  body {
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+}
+
+@utility scrollbar-none {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  &::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+}
+
+@page {
+  margin: 12mm;
+  size: A4 portrait;
+}

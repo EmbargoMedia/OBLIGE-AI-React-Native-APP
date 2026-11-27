@@ -1,0 +1,25 @@
+# Both LUNE AI functions verify the user JWT with Supabase Auth and require
+# the member's required consents inside the handler. Gateway verification is
+# disabled for compatibility with publishable keys; this does NOT permit guests.
+[functions.health-consultation]
+verify_jwt = false
+
+# Voice input uses the same server-side member and consent verification.
+[functions.health-voice-transcription]
+verify_jwt = false
+
+# Mood selection contains no private user data; matches the public sound screen.
+[functions.wellbeing-recommendations]
+verify_jwt = false
+
+# Public content translation uses an anonymous database client with RLS.
+[functions.community-translation]
+verify_jwt = false
+
+# Handler explicitly verifies JWT and fresh, session-bound reauthentication.
+[functions.account-withdrawal]
+verify_jwt = false
+
+# Handler explicitly verifies JWT, confirmed own email, and separate delivery consent.
+[functions.send-hearing-report]
+verify_jwt = false

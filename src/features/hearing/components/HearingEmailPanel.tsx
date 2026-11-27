@@ -1,0 +1,13 @@
+import React, { memo } from 'react';
+import { Text, View } from 'react-native';
+import { Feather } from '@expo/vector-icons';
+import { theme } from '@/shared/theme/theme';
+import { hearingStyles as s } from '@/features/hearing/constants/hearingStyles';
+import { hearingPreReleaseAccess } from '@/features/hearing/constants/hearingUsage';
+import { preReleaseUiAccess } from '@/core/config/config';
+import type { useHearingEmailVerification } from '@/features/hearing/hooks/useHearingEmailVerification';
+import { HearingButton as Button, HearingField as Field } from '@/features/hearing/components/HearingTestUI';
+interface HearingEmailPanelProps { verification: ReturnType<typeof useHearingEmailVerification>; }
+export const HearingEmailPanel = memo(function HearingEmailPanel({ verification: v }: HearingEmailPanelProps) {
+  return <View style={s.card}><View style={s.row}><Feather name={v.verified ? 'check-circle' : 'mail'} size={20} color={v.verified ? theme.colors.success : theme.colors.hearingAccent}/><Text style={s.section}>{v.verified ? '이메일 인증 완료' : v.signedIn ? '이메일 인증' : '비회원 결과 이용 안내'}</Text></View><Text style={s.caption}>{preReleaseUiAccess ? '배포 전에는 로그인·이메일 인증 없이 결과 확인·공유와 기기 PDF 저장을 이용할 수 있습니다. 계정 저장과 실제 이메일 발송 권한은 별개이며 인증 완료로 처리하지 않습니다.' : v.verified ? '현재 로그인 계정에서 인증된 이메일입니다. 참고용 결과 PDF를 저장할 수 있습니다.' : v.signedIn ? '현재 로그인 계정의 이메일만 인증합니다. 인증 없이 응답 확인은 가능하지만 PDF 저장은 인증 후 이용할 수 있습니다.' : hearingPreReleaseAccess ? '앱 배포 전에는 누구나 횟수 제한 없이 테스트와 결과 확인·공유를 이용할 수 있습니다. 참고용 PDF 저장은 기존대로 회원가입 및 계정 이메일 인증 후 가능합니다.' : '비회원도 월 3회까지 주 1회 테스트와 결과 확인·공유를 이용할 수 있습니다. 참고용 PDF 저장은 회원가입 및 계정 이메일 인증 후 가능합니다.'}</Text>{v.signedIn && !v.verified ? <Button secondary label={v.cooldown > 0 ? `${v.cooldown}초 후 재발송` : '이메일 인증번호 발송'} busy={v.busy} disabled={v.cooldown > 0 || !v.matchesAccount} onPress={() => void v.send()}/> : null}{v.sent && !v.verified ? <><Field label="이메일 인증번호" value={v.code} onChangeText={v.setCode} keyboardType="number-pad" autoComplete="one-time-code" maxLength={10}/><Button label="인증번호 확인" busy={v.busy} disabled={!v.code} onPress={() => void v.verify()}/></> : null}{v.signedIn && !v.matchesAccount ? <Text style={s.caption}>가입한 계정 이메일과 다릅니다. 기본정보에서 계정 이메일로 수정해야 인증할 수 있습니다.</Text> : null}{!v.signedIn ? <Text style={s.caption}>회원가입·로그인 시 개인정보 보호를 위해 현재 임시 응답은 초기화됩니다. 이번 결과는 공유 기능으로 먼저 보관해 주세요.</Text> : null}{v.error ? <View style={s.row}><Feather name="alert-circle" size={18} color={theme.colors.error}/><Text accessibilityLiveRegion="polite" style={[s.error, s.flex]}>{v.error}</Text></View> : null}{v.notice ? <Text accessibilityLiveRegion="polite" style={s.caption}>{v.notice}</Text> : null}<Text style={s.caption}>정기 재검사 알림 발송과 의료기관의 공식 PDF 발급은 아직 연결되지 않았습니다.</Text></View>;
+});

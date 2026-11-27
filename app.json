@@ -1,0 +1,85 @@
+{
+  "expo": {
+    "name": "onspace-app",
+    "slug": "onspace-app",
+    "version": "1.0.0",
+    "orientation": "default",
+    "icon": "./assets/images/logo.png",
+    "scheme": "onspaceapp",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "ios": {
+      "bundleIdentifier": "app.embargomedia.obligeai",
+      "supportsTablet": true,
+      "requireFullScreen": true,
+      "usesAppleSignIn": true,
+      "infoPlist": {
+        "LSApplicationQueriesSchemes": [
+          "x-apple-health",
+          "kakaotalk",
+          "kakaolink",
+          "kakaoplus",
+          "kakaokompassauth",
+          "naversearchapp",
+          "naversearchthirdlogin",
+          "whatsapp",
+          "whatsapp-smb",
+          "weixin",
+          "weixinULAPI",
+          "wechat",
+          "weixinURLParamsAPI"
+        ]
+      }
+    },
+    "android": {
+      "package": "app.embargomedia.obligeai",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/images/logo.png",
+        "backgroundColor": "#ffffff"
+      },
+      "edgeToEdgeEnabled": true,
+      "softwareKeyboardLayoutMode": "resize",
+      "permissions": [
+        "android.permission.RECORD_AUDIO",
+        "android.permission.health.READ_STEPS",
+        "android.permission.health.READ_SLEEP"
+      ]
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "static",
+      "favicon": "./assets/images/logo.png"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-apple-authentication",
+      "./plugins/withCommunicationSchemes",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/images/logo.png",
+          "imageWidth": 200,
+          "resizeMode": "contain",
+          "backgroundColor": "#ffffff"
+        }
+      ],
+      "expo-web-browser",
+      ["expo-screen-orientation", { "initialOrientation": "DEFAULT" }],
+      [
+        "expo-av",
+        { "microphonePermission": "음성으로 건강 상담 메시지를 입력하기 위해 마이크를 사용합니다." }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "회원가입과 마이의 프로필 사진 설정 및 건강 상담 사진 첨부를 위해 사진 보관함에 접근합니다.",
+          "cameraPermission": false,
+          "microphonePermission": "음성으로 건강 상담 메시지를 입력하기 위해 마이크를 사용합니다."
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}

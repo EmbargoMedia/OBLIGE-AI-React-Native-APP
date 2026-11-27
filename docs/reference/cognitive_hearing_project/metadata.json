@@ -1,0 +1,6 @@
+{
+  "name": "OBLIGE AI 청각 & 인지케어",
+  "description": "영유아·청소년·성인 연령별 청각 위험 문진, 소리 인지 선별 테스트 및 Mini-Cog 기반 인지 스크리닝 플랫폼",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

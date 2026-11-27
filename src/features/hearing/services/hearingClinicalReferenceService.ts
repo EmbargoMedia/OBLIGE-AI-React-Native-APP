@@ -1,0 +1,8 @@
+import { hearingOutputExamples, hearingOutputExampleNotice, hearingThresholdReferenceRows, hearingThresholdReferenceNotice, hearingThresholdSourceNotice, hearingThresholdSourceUrl, hearingClinicalPendingNotice } from '@/features/hearing/constants/hearingClinicalReference';
+function escapeReference(text: string): string { return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
+// This is an educational appendix, never a participant's audiogram or grade.
+export function buildHearingClinicalReferenceHtml(): string {
+  const exampleRows = hearingOutputExamples.map(item => `<tr><td>${escapeReference(item.stage)}</td><td>${escapeReference(item.example)}</td><td>${escapeReference(item.reference)}</td></tr>`).join('');
+  const thresholdRows = hearingThresholdReferenceRows.map(item => `<tr><td>${escapeReference(item.range)}</td><td>${escapeReference(item.status)}</td></tr>`).join('');
+  return `<h2>부록 · 성인 참고 기준 (개인 결과에 미적용)</h2><p>${escapeReference(hearingClinicalPendingNotice)}</p><h3>검사 강도 40 / 50 / 60 / 70 · 교정 후 출력 설계 예시</h3><p>${escapeReference(hearingOutputExampleNotice)}</p><table><thead><tr><th>기기 단계</th><th>교정된 출력 예시</th><th>청력역치 판정 시 참고 예시</th></tr></thead><tbody>${exampleRows}</tbody></table><p>실제 측정 결과가 아닙니다. 재생 출력과 개인 청력역치는 서로 다른 값입니다.</p><h3>실제 청력역치(dB HL) · 성인 청력 상태 참고표</h3><p>${escapeReference(hearingThresholdReferenceNotice)}</p><table><thead><tr><th>실제 청력역치(dB HL)</th><th>청력 상태</th></tr></thead><tbody>${thresholdRows}</tbody></table><p>${escapeReference(hearingThresholdSourceNotice)}</p><p>출처 비교: ${escapeReference(hearingThresholdSourceUrl)}</p>`;
+}

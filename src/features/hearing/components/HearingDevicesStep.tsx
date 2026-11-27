@@ -1,0 +1,13 @@
+import React, { memo } from 'react';
+import { Text, View } from 'react-native';
+import { hearingStyles as s } from '@/features/hearing/constants/hearingStyles';
+import { deviceUsageOptions, purchaseIntentionOptions, purchaseTimingOptions, purchaseFactorOptions, purchaseBudgetOptions, type HearingDevices } from '@/features/hearing/constants/hearingTest';
+import { HearingField as Field } from '@/features/hearing/components/HearingTestUI';
+import { HearingChoices, HearingButton } from '@/features/hearing/components/HearingTestUI';
+import { useHearingDisclosure } from '@/features/hearing/hooks/useHearingDisclosure';
+import { HearingImagePanel } from '@/features/hearing/components/HearingImagePanel';
+interface HearingDevicesStepProps { devices: HearingDevices; onChange: (key: Exclude<keyof HearingDevices, 'factors'>, value: string) => void; onFactor: (value: string) => void; }
+export const HearingDevicesStep = memo(function HearingDevicesStep({ devices: d, onChange, onFactor }: HearingDevicesStepProps) {
+  const details = useHearingDisclosure();
+  return <View style={s.stack}><HearingImagePanel image="devices" hero><Text style={s.kicker}>03 / 06 · YOUR LISTENING TOOLS</Text><Text style={s.title}>평소의 듣는 경험</Text><Text style={s.caption}>사용 여부와 구매 의향만 먼저 선택하세요. 세부 구매 정보는 선택 사항입니다.</Text></HearingImagePanel><View style={s.card}><HearingChoices label="현재 청각 보조기기 사용 여부" options={deviceUsageOptions} value={d.usage} onChange={value => onChange('usage', value)}/></View><View style={s.card}><HearingChoices label="향후 보청기 구매 의향" options={purchaseIntentionOptions} value={d.intention} onChange={value => onChange('intention', value)}/></View><HearingButton secondary label={details.open ? '선택 구매 정보 접기' : '구매 계획 세부사항 · 선택'} icon={details.open ? 'chevron-up' : 'chevron-down'} onPress={details.toggle}/>{details.open ? <><View style={s.card}><HearingChoices label="예상 구매 시기 · 선택" options={purchaseTimingOptions} value={d.timing} onChange={value => onChange('timing', d.timing === value ? '' : value)}/></View><View style={s.card}><HearingChoices label="구매 시 중요 요소 · 복수 선택" options={purchaseFactorOptions} value={d.factors} onChange={onFactor} multiple/>{d.factors.includes('기타') ? <Field label="기타 고려 요소" value={d.other} maxLength={200} onChangeText={value => onChange('other', value)}/> : null}</View><View style={s.card}><HearingChoices label="구매 대상 · 선택" options={['양쪽 귀', '한쪽 귀', '예산 미정']} value={d.target} onChange={value => onChange('target', d.target === value ? '' : value)}/><HearingChoices label="예상 구매 예산 · 선택" options={purchaseBudgetOptions} value={d.budget} onChange={value => onChange('budget', d.budget === value ? '' : value)}/></View></> : null}</View>;
+});
